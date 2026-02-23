@@ -268,7 +268,14 @@ class RoleRepository implements RoleRepositoryInterface
     {
         $permissions = [];
 
-        // Get all permission groups
+        // for MySQL
+        // $permissionGroups = DB::table('permissions')
+        //     ->select('grouping', DB::raw('MIN(id) as min_id'))
+        //     ->groupBy('grouping')
+        //     ->orderByRaw('MIN(id) asc')
+        //     ->get();
+
+        // for PostgreSQL
         $permissionGroups = Permission::selectRaw('MIN(id) as id, grouping')
             ->orderBy('id', 'asc')
             ->groupBy('grouping')

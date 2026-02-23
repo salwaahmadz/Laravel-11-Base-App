@@ -37,8 +37,8 @@ Route::group(['middleware' => 'auth'], function () {
             Route::get('/', [UserController::class, 'index'])->name('users.index')->middleware(['role_or_permission:Admin|users-read']);
             Route::get('/create', [UserController::class, 'create'])->name('users.create')->middleware(['role_or_permission:Admin|users-create']);
             Route::post('/create', [UserController::class, 'store'])->name('users.store')->middleware(['role_or_permission:Admin|users-create']);
-            Route::get('/{uuid}/edit', [UserController::class, 'edit'])->name('users.edit')->middleware(['role_or_permission:Admin|users-edit']);
-            Route::post('/{uuid}/edit', [UserController::class, 'update'])->name('users.update')->middleware(['role_or_permission:Admin|users-edit']);
+            Route::get('/{uuid}/edit', [UserController::class, 'edit'])->name('users.edit')->middleware(['role_or_permission:Admin|users-update']);
+            Route::post('/{uuid}/edit', [UserController::class, 'update'])->name('users.update')->middleware(['role_or_permission:Admin|users-update']);
             Route::post('/{uuid}/delete', [UserController::class, 'destroy'])->name('users.destroy')->middleware(['role_or_permission:Admin|users-delete']);
 
             Route::get('/{uuid}/profile', [UserController::class, 'profile'])->name('users.profile');
@@ -49,8 +49,8 @@ Route::group(['middleware' => 'auth'], function () {
             Route::get('/', [RoleController::class, 'index'])->name('roles.index')->middleware(['role_or_permission:Admin|roles-read']);
             Route::get('/create', [RoleController::class, 'create'])->name('roles.create')->middleware(['role_or_permission:Admin|roles-create']);
             Route::post('/create', [RoleController::class, 'store'])->name('roles.store')->middleware(['role_or_permission:Admin|roles-create']);
-            Route::get('/{uuid}/edit', [RoleController::class, 'edit'])->name('roles.edit')->middleware(['role_or_permission:Admin|roles-edit']);
-            Route::post('/{uuid}/edit', [RoleController::class, 'update'])->name('roles.update')->middleware(['role_or_permission:Admin|roles-edit']);
+            Route::get('/{uuid}/edit', [RoleController::class, 'edit'])->name('roles.edit')->middleware(['role_or_permission:Admin|roles-update']);
+            Route::post('/{uuid}/edit', [RoleController::class, 'update'])->name('roles.update')->middleware(['role_or_permission:Admin|roles-update']);
             Route::post('/{uuid}/delete', [RoleController::class, 'destroy'])->name('roles.destroy')->middleware(['role_or_permission:Admin|roles-delete']);
         });
     });

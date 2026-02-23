@@ -43,7 +43,7 @@
             <div class="collapse navbar-collapse" id="navbarNav">
                 <ul class="navbar-nav me-auto mb-2 mb-lg-0">
                     @if (
-                            (auth()->user()->roles->isNotEmpty() && @auth()->user()->roles[0]->name == 'Admin') ||
+                            (auth()->user()->roles->isNotEmpty() && auth()->user()->roles[0]->name == 'Admin') ||
                             auth()->user()->canany([
                                 'users-read',
                                 'roles-read',
